@@ -1,0 +1,531 @@
+/* =========================================================
+   DIGITAL CREDITS MANAGER
+   Customer Dashboard – UI & Responsive Styling
+========================================================= */
+
+.dcm-dashboard {
+    --dcm-primary: #5145a8;
+    --dcm-primary-dark: #3f358b;
+    --dcm-primary-light: #f3f1ff;
+    --dcm-ink: #202b40;
+    --dcm-muted: #778397;
+    --dcm-border: #e7eaf1;
+    --dcm-surface: #ffffff;
+    --dcm-table-head: #f3f4f9;
+
+    max-width: 1180px;
+    margin: 36px auto;
+    padding: 0 18px;
+    color: var(--dcm-ink);
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.dcm-dashboard *,
+.dcm-dashboard *::before,
+.dcm-dashboard *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+.dcm-dashboard > h2 {
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -0.7px;
+    margin: 0 0 8px;
+    color: var(--dcm-ink);
+}
+
+.dcm-dashboard > p {
+    color: var(--dcm-muted);
+    margin: 0 0 24px;
+    line-height: 1.6;
+}
+
+.dcm-dashboard h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--dcm-ink);
+    margin: 30px 0 15px;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.dcm-dashboard .dcm-card,
+.dcm-card {
+    background: var(--dcm-surface);
+    color: var(--dcm-ink);
+    border: 1px solid var(--dcm-border);
+    border-radius: 15px;
+    padding: 23px;
+    margin: 14px 0;
+    box-shadow: 0 7px 25px rgba(28, 39, 70, 0.055);
+}
+
+/* Credit balance card */
+
+.dcm-dashboard > .dcm-card:first-of-type {
+    background: linear-gradient(
+        120deg,
+        #1b2854,
+        #5145a8
+    );
+    color: #ffffff;
+    border: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 115px;
+}
+
+.dcm-dashboard > .dcm-card:first-of-type span {
+    color: #e5e3ff;
+    font-size: 14px;
+}
+
+.dcm-dashboard > .dcm-card:first-of-type strong {
+    color: #ffffff;
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+/* Keep normal cards readable */
+
+.dcm-dashboard .dcm-card:not(:first-of-type),
+.dcm-card:not(.dcm-balance-card) {
+    color: var(--dcm-ink);
+}
+
+.dcm-card h2,
+.dcm-card h3,
+.dcm-card p,
+.dcm-card label {
+    color: var(--dcm-ink);
+}
+
+/* =========================================================
+   SERVICE GRID
+========================================================= */
+
+.dcm-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(235px, 1fr)
+    );
+    gap: 17px;
+}
+
+.dcm-grid .dcm-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 210px;
+    transition: transform 0.18s ease,
+                box-shadow 0.18s ease;
+}
+
+.dcm-grid .dcm-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(28, 39, 70, 0.09);
+}
+
+.dcm-grid .dcm-card h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.dcm-grid .dcm-card p {
+    color: var(--dcm-muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.dcm-grid .dcm-card p strong {
+    color: var(--dcm-primary);
+    font-size: 17px;
+}
+
+.dcm-grid .dcm-card form {
+    margin-top: auto;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.dcm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    background: var(--dcm-primary);
+    color: #ffffff !important;
+
+    border: 0;
+    border-radius: 8px;
+
+    padding: 11px 17px;
+
+    text-decoration: none !important;
+    font-weight: 650;
+    font-size: 13px;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition: background 0.18s ease,
+                transform 0.18s ease;
+}
+
+.dcm-button:hover,
+.dcm-button:focus {
+    background: var(--dcm-primary-dark);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.dcm-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--dcm-border);
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+/* =========================================================
+   TABLE STRUCTURE
+========================================================= */
+
+.dcm-table {
+    width: 100%;
+    min-width: 720px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: auto;
+    background: #ffffff;
+
+    margin: 0;
+}
+
+.dcm-table thead {
+    background: var(--dcm-table-head);
+}
+
+.dcm-table th {
+    background: var(--dcm-table-head);
+    color: #46516a !important;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+
+    white-space: nowrap;
+}
+
+.dcm-table th,
+.dcm-table td {
+    padding: 14px 13px;
+
+    border: 0;
+    border-bottom: 1px solid #edf0f5;
+
+    text-align: left;
+    vertical-align: middle;
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.dcm-table td {
+    background: #ffffff;
+    color: #38445a !important;
+}
+
+.dcm-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dcm-table tbody tr:hover td {
+    background: #fafaff;
+}
+
+/* Date column */
+
+.dcm-table th:first-child,
+.dcm-table td:first-child {
+    min-width: 145px;
+    white-space: nowrap;
+}
+
+/* Type column */
+
+.dcm-table th:nth-child(2),
+.dcm-table td:nth-child(2) {
+    min-width: 90px;
+    white-space: nowrap;
+}
+
+/* Amount and balance columns */
+
+.dcm-table th:nth-child(3),
+.dcm-table td:nth-child(3),
+.dcm-table th:nth-child(4),
+.dcm-table td:nth-child(4) {
+    min-width: 105px;
+    white-space: nowrap;
+}
+
+/* Description column */
+
+.dcm-table th:last-child,
+.dcm-table td:last-child {
+    min-width: 190px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Number inputs */
+
+.dcm-table input[type="number"] {
+    width: 76px;
+    padding: 7px;
+
+    border: 1px solid #dfe4ed;
+    border-radius: 6px;
+
+    color: var(--dcm-ink);
+    background: #ffffff;
+}
+
+/* =========================================================
+   CART TOTAL
+========================================================= */
+
+.dcm-total {
+    text-align: right;
+    font-size: 15px;
+    color: #586477;
+    margin: 20px 0;
+}
+
+.dcm-total strong {
+    font-size: 20px;
+    color: var(--dcm-ink);
+}
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+.dcm-notice {
+    padding: 14px 16px;
+
+    background: #fff8e8;
+    border: 1px solid #f5e4b7;
+    border-left: 4px solid #e2ad3f;
+    border-radius: 8px;
+
+    color: #765a1f !important;
+    line-height: 1.6;
+}
+
+.dcm-notice a {
+    color: #5145a8 !important;
+    text-decoration: underline;
+}
+
+/* =========================================================
+   ORDER TRACKING
+========================================================= */
+
+.dcm-order {
+    border-top: 1px solid #edf0f5;
+    padding: 18px 0;
+}
+
+.dcm-order h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.dcm-order p,
+.dcm-order li {
+    font-size: 13px;
+    color: var(--dcm-muted);
+    line-height: 1.7;
+}
+
+.dcm-order ul {
+    padding-left: 20px;
+}
+
+/* =========================================================
+   NAVIGATION ACTIONS
+========================================================= */
+
+.dcm-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.dcm-actions a {
+    padding: 9px 13px;
+
+    border: 1px solid #e5e8f0;
+    border-radius: 8px;
+
+    color: var(--dcm-primary) !important;
+    background: #ffffff;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.dcm-actions a:hover {
+    background: var(--dcm-primary-light);
+    border-color: #d5d0f5;
+    color: var(--dcm-primary-dark) !important;
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.dcm-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 95px;
+    margin: 8px 0 15px;
+    padding: 11px;
+
+    border: 1px solid #dfe4ed;
+    border-radius: 8px;
+
+    color: var(--dcm-ink);
+    background: #ffffff;
+}
+
+.dcm-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4c586b;
+}
+
+.dcm-card input,
+.dcm-card select {
+    max-width: 100%;
+    color: var(--dcm-ink);
+    background: #ffffff;
+}
+
+/* =========================================================
+   REMOVE BUTTON
+========================================================= */
+
+.dcm-link {
+    background: none;
+    border: 0;
+    color: #a12626 !important;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .dcm-dashboard {
+        margin: 24px auto;
+        padding: 0 14px;
+    }
+
+    .dcm-dashboard > h2 {
+        font-size: 26px;
+    }
+
+    .dcm-dashboard > .dcm-card:first-of-type {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .dcm-dashboard > .dcm-card:first-of-type strong {
+        font-size: 29px;
+    }
+
+    .dcm-grid {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+    }
+
+    .dcm-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .dcm-dashboard {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    .dcm-dashboard > h2 {
+        font-size: 24px;
+    }
+
+    .dcm-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dcm-grid .dcm-card {
+        min-height: auto;
+    }
+
+    .dcm-card {
+        padding: 15px;
+    }
+
+    .dcm-table {
+        min-width: 720px;
+    }
+
+    .dcm-actions {
+        gap: 7px;
+    }
+
+    .dcm-actions a {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    .dcm-total {
+        text-align: left;
+    }
+}
